@@ -16,7 +16,7 @@
 :root{
   --bg:#f1f5f9;
   --card:#ffffff;
-  --ink: #7244c9;
+  --ink:#0f172a;
   --muted:#64748b;
   --line:#e2e8f0;
   --radius:18px;
@@ -99,8 +99,7 @@ img, svg, iframe, video { max-width: 100% !important; height: auto !important; d
   font-size:12.5px;
   font-weight:600;
   overflow:hidden;
-  position:sticky;
-  top:58px;
+  position:relative;
   z-index:99;
   border-bottom:2px solid #1e293b;
   width: 100%;
@@ -428,7 +427,7 @@ img, svg, iframe, video { max-width: 100% !important; height: auto !important; d
 #footer ul li a:hover { color:#fff; }
 #copyright { text-align:center; padding:16px; border-top:1px solid rgba(255,255,255,.08); font-size:11.5px; color:#64748b; }
 .bottom-nav{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;height:62px !important;background:#0b132b !important;border-top:1px solid rgba(255,255,255,0.08) !important;display:flex !important;justify-content:space-around !important;align-items:center !important;z-index:99999 !important;padding-bottom:env(safe-area-inset-bottom) !important;font-family:system-ui,-apple-system,sans-serif !important}
-.nav-item{display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;color:#94a3b8 !important;text-decoration:none !important;font-size:11px !important;font-weight:500 !important;width:20% !important;height:100% !important;gap:4px !important}
+.nav-item{display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;color:#94a3b8 !important;text-decoration:none !important;font-size:11px !important;font-weight:500 !important;width:25% !important;height:100% !important;gap:4px !important}
 .nav-item svg{width:21px !important;height:21px !important;opacity:0.7 !important;display:block !important;margin:0 auto !important;transition:transform 0.2s ease, opacity 0.2s ease !important}
 .nav-item:hover,.nav-item.active{color:#38bdf8 !important}
 .nav-item:hover svg,.nav-item.active svg{opacity:1 !important;transform:translateY(-1px) !important}
@@ -464,6 +463,18 @@ body{padding-bottom:72px !important}
     grid-template-columns: 1fr !important;
   }
 }
+
+@keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+/* AVISO FARMACIA: lugar fijo en la grilla, tamaño de tarjeta normal */
+#contenedor-aviso-farmacia{min-height:0;width:100%;overflow:hidden;border-radius:var(--radius)}
+#contenedor-aviso-farmacia:empty{display:none}
+#contenedor-aviso-farmacia *,#contenedor-aviso-farmacia img{max-width:100%!important;box-sizing:border-box!important}
+#contenedor-aviso-farmacia img{width:100%!important;height:auto!important;max-height:220px!important;object-fit:cover!important}
+#contenedor-aviso-farmacia h1,#contenedor-aviso-farmacia h2{font-size:20px!important;line-height:1.15!important}
+#contenedor-aviso-farmacia h3{font-size:16px!important}
+#contenedor-aviso-farmacia p,#contenedor-aviso-farmacia a,#contenedor-aviso-farmacia span{font-size:14px!important}
+/* Si avisos.js inyecta la farmacia fuera del contenedor, que no tape la pantalla */
+body>[id*="farmacia" i],body>[class*="farmacia" i]{position:relative!important;inset:auto!important;max-width:1200px!important;width:calc(100% - 32px)!important;margin:16px auto!important;max-height:320px!important;overflow:hidden!important;transform:none!important;z-index:1!important}
 </style>
 </head>
 <body>
@@ -537,7 +548,6 @@ body{padding-bottom:72px !important}
     🎉 FERIA DE FIN DE AÑO EN ALFAR - Domingo 22 Nov 16hs
   </button>
 </div>
-<style>@keyframes latido { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }</style>
 
 
     <!-- 3. BLOQUE CLIMA -->
@@ -576,6 +586,12 @@ body{padding-bottom:72px !important}
         </div>
       </section>
     </div>
+    <!-- AVISO FARMACIA -->
+    <div>
+      <section class="box feature" style="border-top:5px solid #ec4899; padding:0; overflow:hidden;">
+        <div id="contenedor-aviso-farmacia"></div>
+      </section>
+    </div>
     <!-- 5. BLOQUE AVISO AMAPOLA'S DIETÉTICA -->
     <div>
       <section class="box feature" style="border-top:5px solid #2e7d32; padding:0; overflow:hidden;">
@@ -604,14 +620,14 @@ body{padding-bottom:72px !important}
             <button id="btn-edea" class="btn-full" style="background:#bae6fd;color:#0369a1">⚡ Cortes EDEA</button>
             <a href="clasificados.html" class="btn-full" style="background:#ea580c;color:#fff;box-shadow:0 4px 12px rgba(234,88,12,0.25)">📢 Ver Clasificados</a>
                         <a href="vidriera-de-emprendedores.html" class="btn-full" style="background:#a21caf;color:#fff;box-shadow:0 4px 12px rgba(162,28,175,0.25)">🛍️ Vidriera de Emprendedores</a>
-            <a href="https://wa.me/5492235820394?text=Hola,%20quiero%20publicitar%20en%20INFO%20MDQ%20HOY" target="_blank" class="btn-full" style="background:#0b132b;color:#38bdf8;border:1px dashed #38bdf8">📢 Publicite aquí - WhatsApp directo</a>
+            <a href="https://wa.me/5492235820394?text=Hola,%20quiero%20publicitar%20en%20INFO%20MDQ%20HOY" target="_blank" rel="noopener" class="btn-full" style="background:#0b132b;color:#38bdf8;border:1px dashed #38bdf8">📢 Publicite aquí - WhatsApp directo</a>
           </div>
         </div>
       </section>
     </div>
   </div> <!-- Cierra .row -->
-  <div id="contenedor-aviso-kevin"></div>
-  <div id="contenedor-aviso-los-mellis"></div>
+  <div id="contenedor-aviso-kevin" style="max-width:1200px;margin:0 auto 16px"></div>
+  <div id="contenedor-aviso-los-mellis" style="max-width:1200px;margin:0 auto 16px"></div>
 </div>
 <div id="main-wrapper">
 <div id="main-content">
@@ -798,7 +814,7 @@ body{padding-bottom:72px !important}
       Edison: 04:50, 05:18, 05:34, 05:50, 06:05<br>
       Frecuencia aprox. cada 30 min. Para tiempo real: Cuando Llega MDP / Mi Autobús / Moovit
     </div>
-    <a href="https://www.mardelplata.gob.ar/cuandollega" target="_blank" style="display:block;text-align:center;background:#166534;color:white;font-weight:900;padding:12px;border-radius:12px;margin-top:12px;text-decoration:none">🌐 Ver Mapa Cuando Llega</a>
+    <a href="https://www.mardelplata.gob.ar/cuandollega" target="_blank" rel="noopener" style="display:block;text-align:center;background:#166534;color:white;font-weight:900;padding:12px;border-radius:12px;margin-top:12px;text-decoration:none">🌐 Ver Mapa Cuando Llega</a>
   </div>
 </div>
 <div id="modal-511-acantilados" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.88);z-index:99999;padding:15px;overflow:auto" onclick="this.style.display='none'">
@@ -905,7 +921,7 @@ body{padding-bottom:72px !important}
         <p style="margin:3px 0 0 0;color:#1E1A16;font-size:14.5px;font-weight:800;">Bosque Peralta Ramos</p>
         <p style="margin:5px 0 0 0;color:#8C4A2F;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;opacity:0.9;">Benito Juárez 156 - Alfar | Bosque</p>
       </div>
-      <a href="https://wa.me/5492234984778?text=Hola%20Nadia,%20vi%20tu%20aviso%20en%20INFO%20MDQ%20HOY%20y%20quiero%20un%20turno" target="_blank" style="background:#8C4A2F;color:#FFFEFB;text-decoration:none;text-align:center;font-size:15px;font-weight:800;padding:15px 18px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 20px rgba(140,74,47,0.28);">
+      <a href="https://wa.me/5492234984778?text=Hola%20Nadia,%20vi%20tu%20aviso%20en%20INFO%20MDQ%20HOY%20y%20quiero%20un%20turno" target="_blank" rel="noopener" style="background:#8C4A2F;color:#FFFEFB;text-decoration:none;text-align:center;font-size:15px;font-weight:800;padding:15px 18px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 20px rgba(140,74,47,0.28);">
         PEDIR TURNO WHATSAPP
       </a>
       <a href="/Profesionales.html" style="display:block;text-align:center;font-size:12px;font-weight:800;color:#8C4A2F;text-decoration:none;padding:8px;border:1.5px solid #C9B8A3;border-radius:999px;">Ver más en Profesionales →</a>
@@ -1162,7 +1178,7 @@ fetch('./julia-aviso.html?v=' + Date.now())
 <!-- MODAL DEGUSTACION AMAPOLAS - CHICO PERO CON TEXTO COMPLETO -->
 <div id="modalDegustacion" style="display:none; position:fixed; inset:0; background:rgba(2,6,23,0.85); z-index:99999; align-items:center; justify-content:center; padding:12px; backdrop-filter: blur(4px);" onclick="this.style.display='none'">
   <div style="background:#1c1917; width:100%; max-width:380px; max-height:88vh; overflow-y:auto; border-radius:16px; border:1px solid #78350f;" onclick="event.stopPropagation()">
-    <img src="degustacion.webp" onerror="this.src='images/degustacion.webp'" style="width:100%; max-height:48vh; object-fit:contain; background:#000; display:block; border-bottom:1px solid #44403c;">
+    <img alt="Degustación Amapolas" src="degustacion.webp" onerror="this.src='images/degustacion.webp'" style="width:100%; max-height:48vh; object-fit:contain; background:#000; display:block; border-bottom:1px solid #44403c;">
     <div style="padding:16px; background:#1c1917;">
       <h3 style="margin:0 0 8px; font-size:19px; font-weight:900; color:#fef3c7; text-align:center; letter-spacing:0.5px;">DEGUSTACIÓN EXCLUSIVA</h3>
       <p style="margin:0 0 10px; color:#fde68a; text-align:center; font-size:13px; font-weight:700; line-height:1.3;">
@@ -1181,7 +1197,7 @@ fetch('./julia-aviso.html?v=' + Date.now())
         </p>
       </div>
       <div style="display:flex; gap:8px;">
-        <a href="https://www.instagram.com/cabrucachocolates/" target="_blank" style="flex:1; background:#fbbf24; color:#451a03; text-align:center; padding:11px; border-radius:10px; text-decoration:none; font-weight:800; font-size:13px;">Ver en Instagram</a>
+        <a href="https://www.instagram.com/cabrucachocolates/" target="_blank" rel="noopener" style="flex:1; background:#fbbf24; color:#451a03; text-align:center; padding:11px; border-radius:10px; text-decoration:none; font-weight:800; font-size:13px;">Ver en Instagram</a>
         <button onclick="document.getElementById('modalDegustacion').style.display='none'" style="flex:1; background:#44403c; color:#e7e5e4; border:none; padding:11px; border-radius:10px; font-weight:700; font-size:13px;">Cerrar</button>
       </div>
     </div>
